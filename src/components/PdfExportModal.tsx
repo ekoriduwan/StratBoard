@@ -596,37 +596,37 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({
     <>
       {/* Modal UI */}
       <div className="no-print fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/65 p-4 backdrop-blur-xs">
-        <div className="flex max-h-[94vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#F1F5F9] shadow-2xl">
+        <div className="flex max-h-[94vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#F1F5F9] shadow-2xl dark:border-[#1E293B] dark:bg-[#090E1A]">
           {/* Toolbar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] bg-white px-6 py-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] bg-white px-6 py-4 dark:border-[#1E293B] dark:bg-[#0F172A]">
             <div>
-              <h2 className="font-display text-base font-bold text-[#0F172A]">
+              <h2 className="font-display text-base font-bold text-[#0F172A] dark:text-[#F8FAFC]">
                 Pratinjau Printout &amp; Ekspor PDF (A4 Landscape)
               </h2>
-              <p className="text-xs text-[#64748B]">
+              <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                 Siap dicetak atau diunduh sebagai dokumen PDF beresolusi tinggi ({totalPages}{' '}
                 halaman).
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-              <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium text-[#334155]">
+              <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium text-[#334155] dark:text-[#CBD5E1]">
                 <input
                   type="checkbox"
                   checked={includeTable}
                   onChange={(e) => setIncludeTable(e.target.checked)}
-                  className="h-3.5 w-3.5 rounded accent-[#1E3A8A]"
+                  className="h-3.5 w-3.5 rounded accent-[#1E3A8A] dark:accent-[#60A5FA]"
                 />
                 Sertakan Tabel Stakeholder
               </label>
 
               {includeTable && (
-                <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium text-[#334155]">
+                <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium text-[#334155] dark:text-[#CBD5E1]">
                   <input
                     type="checkbox"
                     checked={includeGuide}
                     onChange={(e) => setIncludeGuide(e.target.checked)}
-                    className="h-3.5 w-3.5 rounded accent-[#1E3A8A]"
+                    className="h-3.5 w-3.5 rounded accent-[#1E3A8A] dark:accent-[#60A5FA]"
                   />
                   Panduan Kuadran
                 </label>
@@ -635,7 +635,7 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({
               <button
                 type="button"
                 onClick={handleNativePrint}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2 text-xs font-semibold text-[#334155] transition-colors hover:bg-[#F8FAFC]"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2 text-xs font-semibold text-[#334155] transition-colors hover:bg-[#F8FAFC] dark:border-[#334155] dark:bg-[#1E293B] dark:text-[#E2E8F0] dark:hover:bg-[#334155]"
               >
                 <Printer className="h-4 w-4" />
                 <span>Cetak / Print</span>
@@ -645,7 +645,7 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({
                 type="button"
                 onClick={handleDownloadPdf}
                 disabled={isExporting}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#1E3A8A] px-4 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:bg-[#1E40AF] disabled:opacity-60"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#1E3A8A] px-4 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:bg-[#1E40AF] disabled:opacity-60 dark:bg-[#2563EB] dark:hover:bg-[#3B82F6]"
               >
                 {isExporting ? (
                   <>
@@ -668,7 +668,7 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-lg p-1.5 text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#0F172A]"
+                className="rounded-lg p-1.5 text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:bg-[#1E293B] dark:hover:text-white"
               >
                 <X className="h-5 w-5" />
               </button>

@@ -1,12 +1,12 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
-  QUADRANT_META,
   ProjectMeta,
   SUPPORT_META,
   Stakeholder,
   StakeholderCategory,
   getInitials,
   getQuadrant,
+  getQuadrantTheme,
 } from './types/stakeholder';
 import { DEFAULT_PROJECT_META, SAMPLE_STAKEHOLDERS } from './data/sampleData';
 import { Header } from './components/Header';
@@ -20,6 +20,7 @@ import { PdfExportModal } from './components/PdfExportModal';
 const STORAGE_KEYS = {
   PROJECT: 'stratboard_project_v1',
   STAKEHOLDERS: 'stratboard_stakeholders_v1',
+  THEME: 'stratboard_theme_v1',
 };
 
 function loadInitialProject(): ProjectMeta {
@@ -42,11 +43,23 @@ function loadInitialStakeholders(): Stakeholder[] {
   return SAMPLE_STAKEHOLDERS;
 }
 
+function loadInitialTheme(): boolean {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.THEME);
+    if (raw === 'dark') return true;
+    if (raw === 'light') return false;
+  } catch {
+    // ignore storage errors
+  }
+  return false;
+}
+
 export default function App() {
   const [project, setProject] = useState<ProjectMeta>(loadInitialProject);
   const [stakeholders, setStakeholders] = useState<Stakeholder[]>(
     loadInitialStakeholders
   );
+  const [isDark, setIsDark] = useState<boolean>(loadInitialTheme);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [categoryFilter, setCategoryFilter] = useState<StakeholderCategory | 'ALL'>(
     'ALL'
@@ -70,6 +83,15 @@ export default function App() {
     startY: number;
     started: boolean;
   } | null>(null);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', isDark);
+    try {
+      localStorage.setItem(STORAGE_KEYS.THEME, isDark ? 'dark' : 'light');
+    } catch {
+      // ignore storage errors
+    }
+  }, [isDark]);
 
   useEffect(() => {
     try {
@@ -263,7 +285,7 @@ export default function App() {
   const handleClearAll = () => {
     if (
       window.confirm(
-        'Kosongkan seluruh daftar stakeholder di kanvas ini? Anda selalu dapat menggunakan Reset Data lagi.'
+        'Kosongkan seluruh daftar stakeholder di kanvas ini? Anda selalu dapat memuat Contoh Data lagi.'
       )
     ) {
       setStakeholders([]);
@@ -277,11 +299,13 @@ export default function App() {
   const placedCount = stakeholders.filter((s) => s.placed).length;
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F8FAFC] text-[#0F172A]">
+    <div className="flex min-h-screen flex-col bg-[#F8FAFC] text-[#0F172A] transition-colors dark:bg-[#090E1A] dark:text-[#F1F5F9]">
       <Header
         project={project}
         totalCount={stakeholders.length}
         placedCount={placedCount}
+        isDark={isDark}
+        onToggleDark={() => setIsDark((prev) => !prev)}
         onOpenNewStakeholder={() => {
           setEditingStakeholder(null);
           setStakeholderModalOpen(true);
@@ -300,6 +324,7 @@ export default function App() {
             stakeholders={stakeholders}
             selectedId={selectedId}
             draggingId={dragPreview?.stakeholder.id ?? null}
+            isDark={isDark}
             categoryFilter={categoryFilter}
             onCategoryFilterChange={setCategoryFilter}
             onSelectStakeholder={(id) => setSelectedId(id)}
@@ -321,6 +346,7 @@ export default function App() {
           <QuadrantMatrix
             stakeholders={stakeholders}
             selectedId={selectedId}
+            isDark={isDark}
             categoryFilter={categoryFilter}
             compactMode={compactMode}
             onToggleCompactMode={() => setCompactMode((v) => !v)}
@@ -336,6 +362,7 @@ export default function App() {
           <div className="w-full shrink-0 lg:sticky lg:top-[77px] lg:w-[300px] xl:w-[320px]">
             <InspectorDrawer
               stakeholder={selectedStakeholder}
+              isDark={isDark}
               onClose={() => setSelectedId(null)}
               onEdit={(s) => {
                 setEditingStakeholder(s);
@@ -358,12 +385,12 @@ export default function App() {
             top: dragPreview.clientY,
           }}
         >
-          <div className="w-[180px] rounded-xl border-2 border-[#2563EB] bg-white p-2.5 shadow-2xl ring-4 ring-[#2563EB]/15">
+          <div className="w-[180px] rounded-xl border-2 border-[#2563EB] bg-white p-2.5 shadow-2xl ring-4 ring-[#2563EB]/15 dark:border-[#60A5FA] dark:bg-[#1E293B] dark:ring-[#60A5FA]/20">
             <div className="flex items-center gap-2">
-              <div className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#0F172A] font-display text-[11px] font-bold text-white">
+              <div className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#0F172A] font-display text-[11px] font-bold text-white dark:bg-[#334155]">
                 {getInitials(dragPreview.stakeholder.name)}
                 <span
-                  className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full ring-2 ring-white"
+                  className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full ring-2 ring-white dark:ring-[#1E293B]"
                   style={{
                     backgroundColor:
                       SUPPORT_META[dragPreview.stakeholder.support].dotHex,
@@ -371,24 +398,43 @@ export default function App() {
                 />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-xs font-bold text-[#0F172A]">
+                <p className="truncate text-xs font-bold text-[#0F172A] dark:text-[#F8FAFC]">
                   {dragPreview.stakeholder.name}
                 </p>
-                <p className="truncate text-[10px] text-[#64748B]">
+                <p className="truncate text-[10px] text-[#64748B] dark:text-[#94A3B8]">
                   {dragPreview.stakeholder.role}
                 </p>
               </div>
             </div>
             {dragPreview.isOverMatrix && (
-              <div className="mt-1.5 flex items-center justify-between rounded-md bg-[#EFF6FF] px-2 py-0.5 text-[10px] font-semibold text-[#1E3A8A]">
+              <div
+                className="mt-1.5 flex items-center justify-between rounded-md px-2 py-0.5 text-[10px] font-semibold"
+                style={{
+                  backgroundColor: getQuadrantTheme(
+                    getQuadrant(
+                      dragPreview.previewPower,
+                      dragPreview.previewInterest
+                    ),
+                    isDark
+                  ).badgeBg,
+                  color: getQuadrantTheme(
+                    getQuadrant(
+                      dragPreview.previewPower,
+                      dragPreview.previewInterest
+                    ),
+                    isDark
+                  ).badgeText,
+                }}
+              >
                 <span>
                   {
-                    QUADRANT_META[
+                    getQuadrantTheme(
                       getQuadrant(
                         dragPreview.previewPower,
                         dragPreview.previewInterest
-                      )
-                    ].title
+                      ),
+                      isDark
+                    ).title
                   }
                 </span>
                 <span className="font-mono-code">
@@ -403,6 +449,7 @@ export default function App() {
       {/* Modals */}
       <StakeholderModal
         isOpen={stakeholderModalOpen}
+        isDark={isDark}
         initialData={editingStakeholder}
         onClose={() => setStakeholderModalOpen(false)}
         onSave={handleSaveStakeholder}

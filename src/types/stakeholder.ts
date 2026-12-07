@@ -58,6 +58,12 @@ export interface QuadrantMeta {
   accentHex: string;
   badgeBgHex: string;
   badgeTextHex: string;
+  darkBgHex: string;
+  darkActiveBgHex: string;
+  darkBorderHex: string;
+  darkAccentHex: string;
+  darkBadgeBgHex: string;
+  darkBadgeTextHex: string;
   defaultPower: number;
   defaultInterest: number;
 }
@@ -77,6 +83,12 @@ export const QUADRANT_META: Record<QuadrantId, QuadrantMeta> = {
     accentHex: '#B45309',
     badgeBgHex: '#FEF3C7',
     badgeTextHex: '#92400E',
+    darkBgHex: '#19160E',
+    darkActiveBgHex: '#2C2310',
+    darkBorderHex: '#78350F',
+    darkAccentHex: '#FBBF24',
+    darkBadgeBgHex: '#451A03',
+    darkBadgeTextHex: '#FCD34D',
     defaultPower: 76,
     defaultInterest: 24,
   },
@@ -94,6 +106,12 @@ export const QUADRANT_META: Record<QuadrantId, QuadrantMeta> = {
     accentHex: '#1E3A8A',
     badgeBgHex: '#E0E7FF',
     badgeTextHex: '#1E3A8A',
+    darkBgHex: '#0E1629',
+    darkActiveBgHex: '#172554',
+    darkBorderHex: '#1E40AF',
+    darkAccentHex: '#60A5FA',
+    darkBadgeBgHex: '#172554',
+    darkBadgeTextHex: '#93C5FD',
     defaultPower: 78,
     defaultInterest: 78,
   },
@@ -111,6 +129,12 @@ export const QUADRANT_META: Record<QuadrantId, QuadrantMeta> = {
     accentHex: '#475569',
     badgeBgHex: '#E2E8F0',
     badgeTextHex: '#334155',
+    darkBgHex: '#0F1523',
+    darkActiveBgHex: '#1E293B',
+    darkBorderHex: '#334155',
+    darkAccentHex: '#94A3B8',
+    darkBadgeBgHex: '#1E293B',
+    darkBadgeTextHex: '#CBD5E1',
     defaultPower: 22,
     defaultInterest: 24,
   },
@@ -128,6 +152,12 @@ export const QUADRANT_META: Record<QuadrantId, QuadrantMeta> = {
     accentHex: '#0F766E',
     badgeBgHex: '#D1FAE5',
     badgeTextHex: '#065F46',
+    darkBgHex: '#0C1A19',
+    darkActiveBgHex: '#132E2B',
+    darkBorderHex: '#115E59',
+    darkAccentHex: '#2DD4BF',
+    darkBadgeBgHex: '#134E4A',
+    darkBadgeTextHex: '#5EEAD4',
     defaultPower: 24,
     defaultInterest: 76,
   },
@@ -141,6 +171,9 @@ export const SUPPORT_META: Record<
     bgHex: string;
     textHex: string;
     borderHex: string;
+    darkBgHex: string;
+    darkTextHex: string;
+    darkBorderHex: string;
   }
 > = {
   champion: {
@@ -149,6 +182,9 @@ export const SUPPORT_META: Record<
     bgHex: '#ECFDF5',
     textHex: '#065F46',
     borderHex: '#A7F3D0',
+    darkBgHex: '#052E16',
+    darkTextHex: '#6EE7B7',
+    darkBorderHex: '#065F46',
   },
   supporter: {
     label: 'Mendukung',
@@ -156,6 +192,9 @@ export const SUPPORT_META: Record<
     bgHex: '#EFF6FF',
     textHex: '#1E40AF',
     borderHex: '#BFDBFE',
+    darkBgHex: '#172554',
+    darkTextHex: '#93C5FD',
+    darkBorderHex: '#1E40AF',
   },
   neutral: {
     label: 'Netral',
@@ -163,6 +202,9 @@ export const SUPPORT_META: Record<
     bgHex: '#F1F5F9',
     textHex: '#334155',
     borderHex: '#CBD5E1',
+    darkBgHex: '#1E293B',
+    darkTextHex: '#CBD5E1',
+    darkBorderHex: '#334155',
   },
   skeptic: {
     label: 'Skeptis / Perlu Pendekatan',
@@ -170,6 +212,9 @@ export const SUPPORT_META: Record<
     bgHex: '#FFFBEB',
     textHex: '#92400E',
     borderHex: '#FDE68A',
+    darkBgHex: '#451A03',
+    darkTextHex: '#FCD34D',
+    darkBorderHex: '#92400E',
   },
   blocker: {
     label: 'Penolak / Risiko Tinggi',
@@ -177,8 +222,34 @@ export const SUPPORT_META: Record<
     bgHex: '#FFF1F2',
     textHex: '#9F1239',
     borderHex: '#FECDD3',
+    darkBgHex: '#4C0519',
+    darkTextHex: '#FDA4AF',
+    darkBorderHex: '#9F1239',
   },
 };
+
+export function getQuadrantTheme(qId: QuadrantId, isDark: boolean) {
+  const q = QUADRANT_META[qId];
+  return {
+    ...q,
+    bg: isDark ? q.darkBgHex : q.bgHex,
+    activeBg: isDark ? q.darkActiveBgHex : q.activeBgHex,
+    border: isDark ? q.darkBorderHex : q.borderHex,
+    accent: isDark ? q.darkAccentHex : q.accentHex,
+    badgeBg: isDark ? q.darkBadgeBgHex : q.badgeBgHex,
+    badgeText: isDark ? q.darkBadgeTextHex : q.badgeTextHex,
+  };
+}
+
+export function getSupportTheme(level: SupportLevel, isDark: boolean) {
+  const s = SUPPORT_META[level];
+  return {
+    ...s,
+    bg: isDark ? s.darkBgHex : s.bgHex,
+    text: isDark ? s.darkTextHex : s.textHex,
+    border: isDark ? s.darkBorderHex : s.borderHex,
+  };
+}
 
 export const CATEGORIES: StakeholderCategory[] = [
   'Internal',
