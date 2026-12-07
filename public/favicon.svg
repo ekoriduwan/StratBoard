@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+  <defs>
+    <linearGradient id="sb-fav-bg" x1="2" y1="2" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#1E3A8A" />
+    </linearGradient>
+    <linearGradient id="sb-fav-q1" x1="21" y1="7" x2="33" y2="19" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#60A5FA" />
+    </linearGradient>
+  </defs>
+  <rect width="40" height="40" rx="10" fill="url(#sb-fav-bg)" />
+  <rect x="0.75" y="0.75" width="38.5" height="38.5" rx="9.25" stroke="#93C5FD" stroke-opacity="0.25" stroke-width="1.5" />
+  <rect x="7" y="7" width="11.5" height="11.5" rx="3" fill="#FBBF24" fill-opacity="0.28" stroke="#FCD34D" stroke-opacity="0.5" stroke-width="1" />
+  <rect x="21.5" y="7" width="11.5" height="11.5" rx="3" fill="url(#sb-fav-q1)" />
+  <rect x="7" y="21.5" width="11.5" height="11.5" rx="3" fill="#94A3B8" fill-opacity="0.2" stroke="#CBD5E1" stroke-opacity="0.3" stroke-width="1" />
+  <rect x="21.5" y="21.5" width="11.5" height="11.5" rx="3" fill="#2DD4BF" fill-opacity="0.35" stroke="#5EEAD4" stroke-opacity="0.55" stroke-width="1" />
+  <circle cx="27.25" cy="12.75" r="2.6" fill="#0F172A" />
+  <circle cx="27.25" cy="12.75" r="1.2" fill="#FFFFFF" />
+  <circle cx="12.75" cy="12.75" r="1.6" fill="#FDE68A" />
+  <circle cx="27.25" cy="27.25" r="1.6" fill="#99F6E4" />
+</svg>
