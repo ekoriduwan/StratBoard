@@ -306,10 +306,6 @@ export default function App() {
         placedCount={placedCount}
         isDark={isDark}
         onToggleDark={() => setIsDark((prev) => !prev)}
-        onOpenNewStakeholder={() => {
-          setEditingStakeholder(null);
-          setStakeholderModalOpen(true);
-        }}
         onOpenProjectMeta={() => setProjectModalOpen(true)}
         onOpenExportPdf={() => setExportModalOpen(true)}
         onLoadSampleData={handleLoadSampleData}

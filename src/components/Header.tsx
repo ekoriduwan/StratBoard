@@ -3,8 +3,7 @@ import {
   FileDown,
   Moon,
   Pencil,
-  Plus,
-  Settings2,
+  Settings,
   Sun,
   Trash2,
 } from 'lucide-react';
@@ -17,7 +16,6 @@ interface HeaderProps {
   placedCount: number;
   isDark: boolean;
   onToggleDark: () => void;
-  onOpenNewStakeholder: () => void;
   onOpenProjectMeta: () => void;
   onOpenExportPdf: () => void;
   onLoadSampleData: () => void;
@@ -30,7 +28,6 @@ export const Header: React.FC<HeaderProps> = ({
   placedCount,
   isDark,
   onToggleDark,
-  onOpenNewStakeholder,
   onOpenProjectMeta,
   onOpenExportPdf,
   onLoadSampleData,
@@ -68,7 +65,7 @@ export const Header: React.FC<HeaderProps> = ({
               <span className="hidden truncate text-[#64748B] dark:text-[#94A3B8] md:inline">
                 {project.period}
               </span>
-              <Settings2 className="h-3.5 w-3.5 shrink-0 text-[#94A3B8] transition-colors group-hover:text-[#2563EB] dark:group-hover:text-[#60A5FA]" />
+              <Settings className="h-3.5 w-3.5 shrink-0 text-[#94A3B8] transition-colors group-hover:text-[#2563EB] dark:group-hover:text-[#60A5FA]" />
             </button>
           </div>
         </div>
@@ -132,15 +129,6 @@ export const Header: React.FC<HeaderProps> = ({
               <span className="hidden xl:inline">Kosongkan</span>
             </button>
           )}
-
-          <button
-            type="button"
-            onClick={onOpenNewStakeholder}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#1E3A8A] bg-[#1E3A8A] px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:bg-[#1E40AF] active:scale-[0.99] dark:border-[#2563EB] dark:bg-[#2563EB] dark:hover:bg-[#3B82F6]"
-          >
-            <Plus className="h-4 w-4" />
-            <span>Tambah Stakeholder</span>
-          </button>
 
           <button
             type="button"
